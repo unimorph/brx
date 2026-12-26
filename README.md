@@ -15,7 +15,8 @@ This dataset was built from a hand-curated lexicon of about 34,000 headwords, us
 
 ## Files
 
-- `brx`: the data, one form per line: `lemma<TAB>form<TAB>features`. Accepted alternative spellings of some cells are included as extra rows, marked with an LGSPEC tag (see Language specifics).
+- `brx`: the data, one form per line: `lemma<TAB>form<TAB>features`. Accepted alternative forms of some cells are included as extra rows, marked with an LGSPEC tag (see Language specifics).
+- `brx.derivations`: derived words, one per line: `base<TAB>derived word<TAB>parts of speech<TAB>affix` (see Derivations).
 
 Example: `मानसि	मानसिफोरखौ	N;ACC;PL` ("people", accusative plural).
 
@@ -23,8 +24,9 @@ Multiword lemmas (compounds and light-verb constructions such as आबाद �
 
 ## Coverage
 
-- 13,661 nouns, 6,029 verbs, and the personal pronouns
-- 445,334 rows: 419,609 main forms plus 25,725 alternative spellings
+- 13,859 nouns, 6,044 verbs, and the personal pronouns
+- 488,134 rows: 443,921 main forms plus 44,213 alternative forms
+- 8,760 derivations
 
 ## Nouns
 
@@ -42,7 +44,7 @@ Number (singular unmarked, plural -फोर) × case:
 | ALL | -हा | to (a place) |
 | APPRX | -थिं | towards |
 | INS | -जों | with, by |
-| COMPV | -निख्रुइ | than (singular only) |
+| COMPV | -निख्रुइ | than |
 
 ## Pronouns
 
@@ -60,7 +62,7 @@ Number (singular unmarked, plural -फोर) × case:
 | V;FUT | जागोन | will eat |
 | V;PROG | जादों | is eating |
 | V;PROG;PST | जादोंमोन | was eating |
-| V;PROSP | जासै | is about to eat |
+| V;PROSP | जासै, जागौ | is about to eat |
 | V;NEG | जाया | doesn't eat, won't eat |
 | V;PST;NEG | जायाखै | didn't eat |
 | V;PST;RMT;NEG | जायाखैमोन | hadn't eaten |
@@ -69,7 +71,7 @@ Number (singular unmarked, plural -फोर) × case:
 | V;OBLIG | जानां | having to eat |
 | V;DEB | जानांगौ | should eat, must eat |
 | V;IMP;POL | जादʼ | please eat |
-| V;IMP;LGSPEC5 | जालाय | go on, eat |
+| V;IMP;LGSPEC5 | जालाय | go on, eat (also जासाय, LGSPEC10) |
 | V;IMP;NEG | दाजा | don't eat |
 | V.PTCP | जानाय | eaten, eating |
 | V.PTCP;PST | जानायमोन | that was eaten |
@@ -84,27 +86,67 @@ Number (singular unmarked, plural -फोर) × case:
 - **LGSPEC7:** emphatic subject form of the plain pronouns with -यो (आङो, बियो), next to the bare form.
 - **LGSPEC8:** short converb -ना, an alternative to -नानै (जाना next to जानानै).
 - **LGSPEC9:** conditional converb -ब्ला, an alternative to -बा (जाब्ला next to जाबा).
-- Rows with LGSPEC6–9 are alternative forms of the cell without the tag; the untagged row is the main form.
+- **LGSPEC10:** the urging imperative with -साय, an alternative to -लाय (जासाय next to जालाय). These rows carry both LGSPEC5 and LGSPEC10.
+- **LGSPEC11:** spelling without य after ि, इ, ी or ई. The main form has य and the row without it is tagged: the subject and locative of nouns (मन्थ्रिआ next to मन्थ्रिया, हिन्दीआव next to हिन्दीयाव) and the negative of verbs (जिआ next to जिया).
+- **LGSPEC12:** spelling with व, an alternative to the form with आ. It is given for the negative of verbs ending in ु, ू, उ, ो, ौ or ʼ (नुवा next to नुआ, नुवाखै next to नुआखै, होवा next to होआ), and for the subject and locative of nouns ending in ु, ू, उ, ौ or औ (आखुवा next to आखुआ, आखुवाव next to आखुआव).
+- **LGSPEC13:** spelling with a separate आ for nouns that end in an unwritten o, an alternative to the joined form (इन्द्रआ next to इन्द्रा, इन्द्रआव next to इन्द्राव).
+- Rows with LGSPEC6–13 are alternative forms of the cell without the tag; the untagged row is the main form.
+- **Two readings of -गौ:** a -गौ form can mean "would" or "is about to, is going to" (अंखारगौ "is coming out"), so it is listed twice, as V;COND and as V;PROSP. So V;PROSP has two main forms, -सै and -गौ.
+- **Prohibitive दा-:** the prefix goes on the verb itself. When the last word is only a suffix (हो, जा, लां and so on), दा- goes on the word before it and the two are written together: रान हो, दारानहो. After a describing word or a noun, हो takes दा- itself: बाद हो, बाद दाहो. A few spellings stand for two verbs and have both forms: मान दाहो (from "pay respect") and दामानहो (from "cause to itch").
+- **Echo verbs** such as बखा बखि are negated on a helper verb (बखा बखि दाखालाम), so their negative cells are left out.
+- **दं "to be present"** has no regular negative, prohibitive or -बाय past forms, so these cells are left out.
 - **No tense on V;NEG:** the plain negative -आ covers both present and future, so it has no tense feature.
 - **ESS for the locative:** UniMorph has no LOC, so the locative -आव is tagged ESS.
 - **APPRX for -थिं:** -थिं gives a direction, while -हा (ALL) goes to a specific place.
 
-## Not included
+## Derivations
+
+`brx.derivations` lists words of my lexicon that are formed from another word with a suffix or prefix, for example:
+
+| base | derived word | parts of speech | affix |
+|---|---|---|---|
+| फालि | फालिग्रा | V:N | -ग्रा |
+| बान | बिबान | V:N | बि- |
+
+- Affixes are written in their dictionary form, with a full vowel letter (-ऐ, not the vowel sign), so the spelling inside the word can differ slightly.
+- -ऐ and -यै are two different suffixes: -ऐ forms adverbs of manner, and -यै is negative (माव, मावै). In the word, both are written with ै after a consonant (गोलाव, गोलावै; माव, मावै) and with यै after a vowel (हेला, हेलायै), so the affix column shows which suffix it is.
+- When a word has several affixes and the step in between is not a word of its own in my lexicon, the affixes are written together: फोजोब, फोजोबहोग्रा, -होग्रा.
+- Forms that belong to the inflection tables (cases, tenses, converbs) are not repeated here. The exception is a word that has its own entry with its own part of speech, for example a noun or adjective in -नाय, or an adjective in -यै or -गौ: it is listed as a derivation too.
+- A derived word can be spelled like an inflected form and still be a different word: बुलाय with the reciprocal suffix -ज्लाय looks the same as the urging imperative of बु.
+- Compounds are not included.
+
+## Not in the inflection tables
 
 - **Clitics and particles:** focus particles such as -बो, -सो, -थʼ; question markers such as -खो, -खोमा, -दिया; and similar.
-- **Derivation:**
+- **Derivation** (see Derivations):
   - causative, passive, reciprocal, iterative and inchoative affixes
   - habitual stems with -लु
   - verbal modifiers such as -हां "almost" and -मार "surely"
   - derived nouns
 
   Derived words that have their own entry in the lexicon appear as lemmas of their own.
-- Adjectives, demonstratives and numerals: not yet.
+- Adjectives, demonstratives and numerals: not yet. This includes comparatives and superlatives in -सिन and -सिनथार.
 
 ## Checks
 
-- **Lexicon forms:** the generated verb forms match the inflected forms already in my lexicon for 94% of past (-बाय), 98% of progressive (-दों) and 96% of past progressive (-दोंमोन) forms. The rest are mostly errors in the lexicon itself.
-- **Corpus:** I also checked the forms against a Bodo text corpus of about 6.7 million words. For nouns that are common in the corpus, genitive, nominative and accusative forms are found for two thirds or more of them; for common verbs, participle, converb, present and negative forms for more than 60%. The rarer cells are mostly unattested in a corpus of this size, which is expected.
+- **Lexicon forms:** the generated verb forms match the inflected forms already in my lexicon for 95% of past (-बाय), 98% of progressive (-दों) and 98% of past progressive (-दोंमोन) forms. The rest are mostly errors in the lexicon itself.
+- **Corpus:** I also checked the forms against a Bodo text corpus of about 6.7 million words. For nouns that are common in the corpus, genitive, nominative and accusative forms are found for more than 60% of them; for common verbs, participle, converb, present and negative forms for more than 60%. The rarer cells are mostly unattested in a corpus of this size, which is expected.
+
+## Changes
+
+**Version 1.1** (December 2026)
+- Added `brx.derivations`.
+- Added plural forms with -निख्रुइ (मानसिफोरनिख्रुइ, N;COMPV;PL). Version 1.0 had only the singular.
+- Added a second row, V;PROSP, for every -गौ form.
+- Updated the lemmas from my lexicon: about 580 nouns and verbs are new. About 670 noun and verb lemmas of version 1.0 have a corrected spelling, 151 were removed from the lexicon or merged with another entry, and 185 are no longer in the tables, mostly because their part of speech changed or they are already inflected forms.
+- Nouns ending in ी or ई now take -या and -याव (हिन्दीया, हिन्दीयाव). The spellings of version 1.0 are kept as LGSPEC11 rows.
+- Corrected the present of verbs ending in ु or उ (नुयो, not नुओ), and added the negative with व as an alternative for verbs ending in ु, ू, उ, ो, ौ or ʼ (नुवा next to नुआ, LGSPEC12). Nouns ending in ु, ू, उ, ौ or औ have the same alternative (आखुवा, आखुवाव).
+- Added the spelling without य as an alternative after ि and इ (मन्थ्रिआ next to मन्थ्रिया, जिआ next to जिया, LGSPEC11), and the spelling with a separate आ after an unwritten o (इन्द्रआ next to इन्द्रा, LGSPEC13).
+- Added the urging imperative with -साय (LGSPEC10).
+- Corrected six verbs that end in an unwritten o, such as स and थाद (सयो, सआ, सयै).
+- Corrected the prohibitive of verbs that end in a separate suffix (दारानहो, not रान दाहो), and removed दङा, दादं, दंबाय and the past and progressive negatives of दं.
+
+**Version 1.0** (December 2026): first release, inflection only.
 
 ## Archived version
 
