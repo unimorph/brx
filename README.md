@@ -24,8 +24,8 @@ Multiword lemmas (compounds and light-verb constructions such as आबाद �
 
 ## Coverage
 
-- 13,859 nouns, 6,044 verbs, and the personal pronouns
-- 488,134 rows: 443,921 main forms plus 44,213 alternative forms
+- 13,859 nouns, 6,044 verbs, 3,268 adjectives, and the personal pronouns
+- 568,632 rows: 519,913 main forms plus 48,719 alternative forms
 - 8,760 derivations
 
 ## Nouns
@@ -51,6 +51,21 @@ Number (singular unmarked, plural -फोर) × case:
 आं / जों (1st), नों / नोंसोर (2nd), बि / बिसोर (3rd), and the honorific forms नोंथां / नोंथांमोन and बिथां / बिथांमोन (tagged `ELEV`).
 - **NOM:** plain pronouns use the bare form for the subject. The emphatic forms with -यो (आङो, बियो) are included as alternative forms (LGSPEC7). Honorific pronouns take -आ (बिथाङा).
 - **Other cases:** on pronouns, ESS is -नाव and APPRX is -निथिं.
+
+## Adjectives
+
+| features | example | meaning |
+|---|---|---|
+| ADJ | गेदेर | big |
+| ADJ;CMPR | गेदेरसिन | bigger (also देरसिन, LGSPEC14) |
+| ADJ;SPRL | गेदेरसिनथार | biggest (also देरसिनथार, LGSPEC14) |
+| ADJ;ACC;SG | गेदेरखौ | the big one (object) |
+| ADJ;ACC;PL | गेदेरफोरखौ | the big ones (object) |
+
+- **Case and number:** a plain adjective can stand for a person or thing (गेदेरखौ "the big one"), and it then takes the same endings as a noun. Comparatives and superlatives can take these endings too, but those forms are not listed.
+- **Comparison:** given for single-word adjectives that describe something. Some adjectives have only the case forms: those in -नाय, -आरि and -ग्रा; ordinals, number and quantity words; words that already mean "very" (-थार, -द्राय) or "already" (-खा); words for a place, origin, time or kind (हादोरनां "national"); and either-or states (गोथै "dead").
+- **Comparatives from a root:** साबसिन "better" and साबसिनथार "best" come from the root साब, which is not used as an adjective by itself, so साब has only these two forms. The same goes for दुखु, जर, उन, रुइ and बुं.
+- Adjectives of two or more words, and adjectives that are already inflected forms (such as genitives in -नि or negatives in -यै), have no table.
 
 ## Verbs
 
@@ -87,10 +102,11 @@ Number (singular unmarked, plural -फोर) × case:
 - **LGSPEC8:** short converb -ना, an alternative to -नानै (जाना next to जानानै).
 - **LGSPEC9:** conditional converb -ब्ला, an alternative to -बा (जाब्ला next to जाबा).
 - **LGSPEC10:** the urging imperative with -साय, an alternative to -लाय (जासाय next to जालाय). These rows carry both LGSPEC5 and LGSPEC10.
-- **LGSPEC11:** spelling without य after ि, इ, ी or ई. The main form has य and the row without it is tagged: the subject and locative of nouns (मन्थ्रिआ next to मन्थ्रिया, हिन्दीआव next to हिन्दीयाव) and the negative of verbs (जिआ next to जिया).
-- **LGSPEC12:** spelling with व, an alternative to the form with आ. It is given for the negative of verbs ending in ु, ू, उ, ो, ौ or ʼ (नुवा next to नुआ, नुवाखै next to नुआखै, होवा next to होआ), and for the subject and locative of nouns ending in ु, ू, उ, ौ or औ (आखुवा next to आखुआ, आखुवाव next to आखुआव).
-- **LGSPEC13:** spelling with a separate आ for nouns that end in an unwritten o, an alternative to the joined form (इन्द्रआ next to इन्द्रा, इन्द्रआव next to इन्द्राव).
-- Rows with LGSPEC6–13 are alternative forms of the cell without the tag; the untagged row is the main form.
+- **LGSPEC11:** spelling without य after ि, इ, ी or ई. The main form has य and the row without it is tagged: the subject and locative of nouns and adjectives (मन्थ्रिआ next to मन्थ्रिया, हिन्दीआव next to हिन्दीयाव) and the negative of verbs (जिआ next to जिया).
+- **LGSPEC12:** spelling with व, an alternative to the form with आ. It is given for the negative of verbs ending in ु, ू, उ, ो, ौ or ʼ (नुवा next to नुआ, नुवाखै next to नुआखै, होवा next to होआ), and for the subject and locative of nouns and adjectives ending in ु, ू, उ, ौ or औ (आखुवा next to आखुआ, आखुवाव next to आखुआव).
+- **LGSPEC13:** spelling with a separate आ for nouns and adjectives that end in an unwritten o, an alternative to the joined form (इन्द्रआ next to इन्द्रा, इन्द्रआव next to इन्द्राव).
+- **LGSPEC14:** comparative and superlative made from the bare root, without the prefix of the adjective (देरसिन next to गेदेरसिन, जौसिन next to गोजौसिन). It is given for 15 adjectives.
+- Rows with LGSPEC6–14 are alternative forms of the cell without the tag; the untagged row is the main form.
 - **Two readings of -गौ:** a -गौ form can mean "would" or "is about to, is going to" (अंखारगौ "is coming out"), so it is listed twice, as V;COND and as V;PROSP. So V;PROSP has two main forms, -सै and -गौ.
 - **Prohibitive दा-:** the prefix goes on the verb itself. When the last word is only a suffix (हो, जा, लां and so on), दा- goes on the word before it and the two are written together: रान हो, दारानहो. After a describing word or a noun, हो takes दा- itself: बाद हो, बाद दाहो. A few spellings stand for two verbs and have both forms: मान दाहो (from "pay respect") and दामानहो (from "cause to itch").
 - **Echo verbs** such as बखा बखि are negated on a helper verb (बखा बखि दाखालाम), so their negative cells are left out.
@@ -125,7 +141,7 @@ Number (singular unmarked, plural -फोर) × case:
   - derived nouns
 
   Derived words that have their own entry in the lexicon appear as lemmas of their own.
-- Adjectives, demonstratives and numerals: not yet. This includes comparatives and superlatives in -सिन and -सिनथार.
+- Demonstratives and numerals: not yet.
 
 ## Checks
 
@@ -133,6 +149,10 @@ Number (singular unmarked, plural -फोर) × case:
 - **Corpus:** I also checked the forms against a Bodo text corpus of about 6.7 million words. For nouns that are common in the corpus, genitive, nominative and accusative forms are found for more than 60% of them; for common verbs, participle, converb, present and negative forms for more than 60%. The rarer cells are mostly unattested in a corpus of this size, which is expected.
 
 ## Changes
+
+**Version 1.2** (December 2026)
+- Added inflection tables for adjectives: case and number, comparatives in -सिन and superlatives in -सिनथार.
+- Nouns, verbs, pronouns and derivations are the same as in version 1.1.
 
 **Version 1.1** (December 2026)
 - Added `brx.derivations`.
