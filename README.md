@@ -170,7 +170,7 @@ Number (singular unmarked, plural -फोर) × case:
 
 ## Archived version
 
-Version 1.0 of this data is archived on Zenodo, with the alternative spellings in a separate file: https://doi.org/10.5281/zenodo.24866109
+This data is archived on Zenodo: https://doi.org/10.5281/zenodo.24866108. This DOI always leads to the newest version; each version also has its own DOI on that page.
 
 ## Contributors
 
