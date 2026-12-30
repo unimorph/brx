@@ -143,6 +143,8 @@ Number (singular unmarked, plural -फोर) × case:
   Derived words that have their own entry in the lexicon appear as lemmas of their own.
 - Demonstratives and numerals: not yet.
 
+For words with endings that are not in these tables (मानसिखौबो, जाहांदों), my analyser [MorphBRX](https://github.com/dhrubajgayary-blip/MorphBRX) splits them into base and endings.
+
 ## Checks
 
 - **Lexicon forms:** the generated verb forms match the inflected forms already in my lexicon for 95% of past (-बाय), 98% of progressive (-दों) and 98% of past progressive (-दोंमोन) forms. The rest are mostly errors in the lexicon itself.
